@@ -378,7 +378,7 @@ else{
  const land=()=>{const q=view.getBoundingClientRect(),c=first.getBoundingClientRect();return{x:q.left+q.width/2,y:innerHeight*.42+(q.top-c.top)+q.height*.44}};
  const show=v=>{live=v;lk.style.visibility=v?'visible':'hidden';if(!v)tail.forEach(q=>q.d.style.opacity=0)};
  const big=innerWidth>1000;
- const fly=G.timeline({defaults:{ease:'sine.inOut'},scrollTrigger:{trigger:'#top',start:8,endTrigger:first,end:'top 42%',scrub:.5,invalidateOnRefresh:true,
+ const fly=G.timeline({defaults:{ease:'sine.inOut'},scrollTrigger:{trigger:first,start:8,endTrigger:first,end:'top 42%',scrub:.5,invalidateOnRefresh:true,
   onEnter:()=>show(true),onEnterBack:()=>{show(true);G.killTweensOf(st);G.to(st,{opacity:0,duration:.2})},onLeaveBack:()=>show(false),
   onLeave:()=>{show(false);fx('ok');G.fromTo(st,{opacity:0,scale:3.2,rotation:14,xPercent:-50,yPercent:-50,x:0,y:0},{opacity:1,scale:1,rotation:-8,duration:.45,ease:'back.out(1.6)'});G.fromTo(first,{boxShadow:'0 0 0 2px #2ef28c,0 0 120px #2ef28c'},{boxShadow:'0 0 0 0px #2ef28c00,0 0 0px #2ef28c00',duration:1.6})}}});
  fly.fromTo(lk,{x:vw(56),y:vh(big?84:70),scale:.1,rotation:0,opacity:0},{x:vw(big?76:84),y:vh(big?58:62),scale:1.1,rotation:20,opacity:1,duration:.95,ease:'power2.out'}).to(lk,{x:vw(50),y:vh(big?36:44),scale:big?2.9:1.6,rotation:-6,duration:.75,ease:'back.out(1.3)'})
