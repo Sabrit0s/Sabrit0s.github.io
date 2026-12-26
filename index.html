@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
+<title>Ahmed Sabry | Sabrit0s</title>
+<meta name="description" content="Sabrit0s: attacks, labs and tools from a home hacking lab.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://sabrit0s.github.io/">
+<meta property="og:title" content="Ahmed Sabry | Sabrit0s"><meta property="og:description" content="Attacks, labs and tools from a home hacking lab.">
+<meta property="og:image" content="https://sabrit0s.github.io/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sabrit0s.github.io/"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%232ef28c' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M23 7.500A11 11 0 1 0 27 16M19.500 12.500A5 5 0 1 0 21 16'/%3E%3Ccircle cx='27' cy='7' r='2.500' fill='%23ff4470' stroke='none'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Rubik+Glitch&family=JetBrains+Mono:wght@400;500;700&family=Readex+Pro:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#050b08;--card:#0a1510;--line:#1d3a2b;--ink:#e2f7ea;--dim:#93b5a1;--acc:#2ef28c;--onacc:#04110a;--red:#ff4470;--sans:'Chakra Petch','Readex Pro',system-ui,sans-serif;--alt:'Rubik Glitch','Chakra Petch',sans-serif;--mono:'JetBrains Mono',monospace}
+[lang=ar]{--sans:'Readex Pro',system-ui,sans-serif;--alt:'Readex Pro',sans-serif}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:88px}
+html{background:var(--bg);overflow-x:clip}body{margin:0;color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+a{color:inherit}h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h2{font-size:clamp(38px,6vw,68px);line-height:1.08;font-weight:600;letter-spacing:-.03em}h3{font-size:clamp(25px,3vw,36px);line-height:1.15;font-weight:600;letter-spacing:-.02em}
+[lang=ar] :is(h1,h2,h3){letter-spacing:0;line-height:1.35}
+i{font-family:var(--alt);font-weight:400;font-style:normal;letter-spacing:0;color:var(--acc)}[lang=ar] i{font-weight:700;text-shadow:3px 0 0 color-mix(in srgb,var(--red) 75%,transparent),-3px 0 0 #1a7dff99}
+.w{max-width:1240px;margin:auto;padding:0 max(5vw,18px)}.sec{padding-block:clamp(64px,9vw,120px)}
+.dim{color:var(--dim)}.band{background:color-mix(in srgb,var(--card) 62%,transparent);border-block:1px solid var(--line)}.mono{font-family:var(--mono)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+button{font:inherit;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:-3;pointer-events:none}
+#cur{position:fixed;left:0;top:0;width:44px;height:44px;margin:-22px;z-index:50;pointer-events:none;border:1.500px solid var(--acc);border-radius:50%;opacity:0;transition:opacity .3s,border-radius .25s,background .25s}
+#cur::before,#cur::after{content:"";position:absolute;background:var(--acc)}#cur::before{left:50%;top:-8px;bottom:-8px;width:1px;mask:linear-gradient(#000 12px,transparent 0 48px,#000 0)}#cur::after{top:50%;left:-8px;right:-8px;height:1px;mask:linear-gradient(90deg,#000 12px,transparent 0 48px,#000 0)}
+#cur.on{border-radius:6px;background:#2ef28c22}
+#bar{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--acc);transform-origin:0 0;transform:scaleX(0);z-index:40}
+#boot{display:none}.boot #boot{display:block;position:fixed;inset:0;z-index:60;animation:bo 0s 7s forwards}@keyframes bo{to{visibility:hidden}}
+#boot b{position:absolute;top:0;bottom:0;width:calc(100%/6 + 1px);background:#030705}
+#boot div{position:absolute;inset:0;padding:max(5vw,20px);font:15px/1.9 var(--mono);color:var(--acc);display:flex;flex-direction:column}
+#pc{margin-top:auto;align-self:flex-end;font:700 clamp(110px,26vw,360px)/.8 var(--sans);letter-spacing:-.06em}
+.boot body{overflow:hidden}
+#leak{position:fixed;left:0;top:0;width:150px;margin:-75px;z-index:8;pointer-events:none;visibility:hidden;text-align:center;font:500 14px var(--mono);color:#fff;filter:drop-shadow(0 0 22px #ff4470aa)}#leak svg{width:100%;display:block;overflow:visible}#leak span{background:var(--red);color:#14060a;padding:3px 9px;border-radius:4px}
+#leak g{transform-box:fill-box}.wl{transform-origin:100% 60%;animation:fl .22s infinite alternate ease-in-out}.wr{transform-origin:0 60%;animation:fr .22s infinite alternate ease-in-out}@keyframes fl{from{transform:rotate(24deg) scaleX(1)}to{transform:rotate(-26deg) scaleX(.72)}}@keyframes fr{from{transform:rotate(-24deg) scaleX(1)}to{transform:rotate(26deg) scaleX(.72)}}
+.tr{position:fixed;left:0;top:0;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--red);z-index:7;pointer-events:none;opacity:0}
+@media(max-width:1000px){#leak{width:92px;margin:-46px;font-size:13px}#leak span{padding:2px 6px;white-space:nowrap}}
+#cap{display:none}.mo #cap{display:block;position:absolute;inset:0;text-align:center;align-content:center;font-size:clamp(44px,7.500vw,112px);line-height:1.05;font-weight:700;opacity:0;padding-top:34vh;pointer-events:none}#cap b{display:block;color:var(--red)}@media(max-width:1000px){.mo #cap{display:none}}
+#stamp{position:absolute;z-index:3;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-8deg);background:#050b08ee;border:4px solid var(--acc);color:var(--acc);padding:12px 26px;font-weight:700;font-size:clamp(24px,3.200vw,46px);line-height:1.15;text-align:center;border-radius:6px;opacity:0;pointer-events:none;white-space:nowrap}#stamp small{display:block;color:var(--ink);margin:4px 0 0;font:500 15px var(--mono)}
+[lang=ar] main :is(h3,p)[dir=ltr]:not(.open){text-align:right}.shake{animation:sh .35s steps(5)}@keyframes sh{20%{transform:translate(-9px,3px)}40%{transform:translate(8px,-4px)}60%{transform:translate(-5px,-2px)}80%{transform:translate(4px,3px)}}
+</style></head><body>
+<script>{let o=1;try{o=localStorage.getItem('motion')!=='off'&&!sessionStorage.getItem('in')}catch{}if(o&&!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('boot')}</script>
+<div id="boot" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><div dir="ltr"><span id="bl"></span><span id="pc">0</span></div></div>
+<canvas id="gl" aria-hidden="true"></canvas><div id="bar" aria-hidden="true"></div><div id="leak" aria-hidden="true" dir="ltr"><svg viewBox="0 0 200 130"><g class="wl"><path d="M66 74C40 34 20 26 2 30c10 8 10 14 8 20 10 0 12 6 11 12 10-1 13 5 13 11 12-3 22 4 32 9z" fill="#ffd6df"/></g><g class="wr"><path d="M134 74c26-40 46-48 64-44-10 8-10 14-8 20-10 0-12 6-11 12-10-1-13 5-13 11-12-3-22 4-32 9z" fill="#ffd6df"/></g><path d="M66 18h48l22 22v78a6 6 0 0 1-6 6H70a6 6 0 0 1-6-6V24a6 6 0 0 1 2-6z" fill="#ff4470"/><path d="M114 18l22 22h-22z" fill="#a81f41"/><circle cx="88" cy="74" r="11" fill="none" stroke="#14060a" stroke-width="7"/><path d="M99 74h24M115 74v11M123 74v9" stroke="#14060a" stroke-width="7" fill="none"/><path d="M78 104h44" stroke="#14060a" stroke-width="5" opacity=".5"/></svg><span>passwords.txt</span></div><div id="cur" aria-hidden="true"></div>
+
+
+<style>
+header{position:sticky;top:12px;z-index:9}
+nav{display:flex;align-items:center;gap:4px;background:color-mix(in srgb,var(--bg) 88%,transparent);border:1px solid var(--line);border-radius:8px;padding:6px 8px 6px 20px;backdrop-filter:blur(12px)}
+[dir=rtl] nav{padding:6px 20px 6px 8px}
+nav b{margin-inline-end:auto;font-weight:600;white-space:nowrap;display:flex;gap:10px;align-items:center}nav b svg{width:26px;color:var(--acc)}
+nav a,nav button{display:grid;place-items:center;min-height:44px;padding:0 13px;border:0;background:none;text-decoration:none;font-size:16px;border-radius:6px}
+nav a:hover,nav button:hover{color:var(--acc)}
+nav .go{background:var(--acc);color:var(--onacc)!important;font-weight:600;padding:0 20px;white-space:nowrap}
+nav button svg{width:20px}
+@media(max-width:940px){nav .l{display:none}}
+@media(max-width:430px){nav .go{display:none}}
+</style>
+<header class="w"><nav aria-label="Main">
+<b><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M23 7.500A11 11 0 1 0 27 16"/><path d="M19.500 12.500A5 5 0 1 0 21 16"/><circle cx="27" cy="7" r="2.500" fill="var(--red)" stroke="none"/></svg><span dir="ltr">Sabrit0s</span></b>
+<a class="l" href="#attacks" data-ar="الهجمات">Attacks</a><a class="l" href="#shell" data-ar="التيرمنال">Terminal</a><a class="l" href="#projects" data-ar="المعمل">Lab</a><a class="l" href="#files" data-ar="ملفات">Case files</a><a class="l" href="#courses" data-ar="الكورسات">Courses</a>
+<button id="lang" aria-label="التبديل إلى العربية">ع</button>
+<button id="look" aria-pressed="true" aria-label="Motion on or off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 3v9M5 17v.5M12 7v12M19 3v5M19 13v7M12 2v.5"/></svg></button>
+<a class="go" href="#contact" data-ar="راسلني">Ping me</a>
+</nav></header>
+
+<style>
+.hero{position:relative;min-height:min(900px,calc(100svh - 70px),calc(48vw + 210px));display:grid;grid-template-rows:auto 1fr auto;padding-block:36px 44px;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-2;top:-80px;bottom:-40px;left:50%;right:auto;width:100vw;transform:translateX(-50%);background:radial-gradient(circle at 50% 58%,color-mix(in srgb,var(--acc) 26%,transparent),transparent 46%),radial-gradient(circle at 92% 20%,color-mix(in srgb,var(--red) 15%,transparent),transparent 34%)}
+.open{justify-self:center;text-align:center;font-size:15px}.open::before{content:"";display:inline-block;width:9px;height:9px;border-radius:9px;background:var(--acc);margin-inline-end:10px}
+.fig{position:absolute;z-index:-1;inset:0;pointer-events:none;--f:linear-gradient(to top,transparent 4px,#000 min(100px,17%));mask-image:var(--f);-webkit-mask-image:var(--f)}#globe{position:absolute;left:50%;bottom:20px;width:min(640px,56vw);aspect-ratio:1;transform:translateX(-50%)}
+#me,#gh{position:absolute;left:50%;bottom:0;width:min(730px,57vw);height:auto;transform:translateX(-50%)}[dir=rtl] .foot div{max-width:min(262px,20.500vw)}
+h1{align-self:center;display:flex;justify-content:space-between;align-items:baseline;gap:4vw;font-size:clamp(60px,9.500vw,134px);line-height:.95;font-weight:600;letter-spacing:-.055em;margin-top:-6vh}
+h1 i{letter-spacing:-.02em}#scan{position:absolute;z-index:2;left:50%;width:min(620px,60vw);height:3px;margin-left:max(-310px,-30vw);top:0;background:var(--acc);box-shadow:0 0 26px 7px #2ef28c88;opacity:0}#gh{opacity:0}h1 span{animation:gl 5s steps(1) infinite}@keyframes gl{0%,91%,100%{text-shadow:none;transform:none}92%{text-shadow:6px 0 var(--red),-6px 0 #1a7dff;transform:translateX(-4px)}94%{text-shadow:-5px 0 var(--red),5px 0 #1a7dff;transform:translateX(4px)}96%{text-shadow:3px 0 var(--red);transform:none}}[lang=ar] h1{font-size:clamp(60px,10vw,140px)}
+.foot{display:flex;justify-content:space-between;align-items:end;gap:32px}
+.foot div{max-width:min(270px,21vw)}.foot strong{display:block;font-size:20px;line-height:1.3;margin-bottom:8px}
+.foot ul{display:grid;gap:4px}.foot .so{display:flex;gap:22px}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 28px;border-radius:6px;border:0;background:var(--acc);color:var(--onacc);font-weight:600;text-decoration:none;transition:transform .2s}.btn:hover{transform:translateY(-2px)}
+.foot li a:not(.btn){display:inline-block;padding:9px 0;text-underline-offset:5px;text-decoration-color:var(--acc)}
+@media(max-width:1000px){h1{flex-direction:column;gap:0;align-self:start;margin-top:26px;font-size:min(23vw,176px)}h1 i{align-self:flex-end}[lang=ar] h1{font-size:min(21vw,150px)}.hero{min-height:0}.foot{flex-direction:column;align-items:start}.foot div,[dir=rtl] .foot div{max-width:560px}.fig{position:relative;order:1;height:min(92vw,510px);width:100vw;margin-inline:calc(50% - 50vw)}#globe{width:min(92vw,500px);bottom:0}.fig :is(#me,#gh){width:min(112vw,620px)!important;transform:translateX(-50%)}.hero{grid-template-rows:none}.foot{order:2}}
+</style>
+<main>
+<section class="hero w" id="top">
+<p class="open mono" dir="ltr">root@sabrit0s:~# ./enter.sh</p>
+<div class="fig"><div id="scan"></div><img id="me" src="ahmed.webp" width="1240" height="1020" alt="Ahmed Sabry in a black hoodie and glasses"><img id="gh" src="ahmed.webp" alt="" aria-hidden="true" width="1240" height="1020"></div>
+<h1><span data-ar="أحمد">Ahmed</span> <i data-ar="صبري">Sabry</i></h1>
+<p id="cap" aria-hidden="true" data-ar="ملف تسرّب الآن <b>اتبعه</b>">A file just leaked <b>Follow it</b></p>
+<div class="foot"><div><strong data-ar="أهاجم أنظمتي لأعرف كيف تسقط">I break my own systems to learn how they fall</strong><p class="dim" data-ar="هجمات ومعامل وأدوات من معملي المنزلي. كل هجوم هنا له أثر، وكل أثر يمكن كشفه.">Attacks, labs and tools from my home lab. Every attack here leaves a trace, and every trace can be caught.</p></div>
+<ul><li><a class="btn" href="#attacks" data-ar="ابدأ الهجوم">Launch an attack</a></li><li class="so"><a href="https://www.linkedin.com/in/sabrit0s/">LinkedIn</a><a href="https://github.com/Sabrit0s">GitHub</a></li></ul></div>
+</section>
+
+<style>
+.head{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:26px;min-height:82vh;max-width:54%;margin-bottom:20px}.head h2{font-size:clamp(44px,8vw,112px);line-height:1}[lang=ar] .head h2{line-height:1.3;font-size:clamp(40px,7vw,96px)}.head h2 i{display:block}.head p{max-width:34ch}.head p{font-size:19px}
+.p{display:grid;grid-template-columns:5fr 8fr;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:24px;min-height:460px}
+.p>div:first-child{padding:clamp(24px,3.500vw,44px);display:flex;flex-direction:column;gap:16px}.p h3{margin-top:auto}
+.st{font-size:15px;color:var(--acc)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tags li{border:1px solid var(--line);border-radius:99px;padding:4px 13px;font-size:14px}
+.v{position:relative;display:grid;place-items:center;padding:clamp(20px,3vw,40px);background:color-mix(in srgb,var(--acc) 13%,var(--card))}
+.v img{width:100%;height:auto;border-radius:12px;display:block;box-shadow:0 24px 50px #0007}.v small{display:block;margin-top:14px;font-size:14px;color:var(--dim)}
+.v svg{width:100%;max-width:600px;height:auto;font-family:var(--sans)}
+@media(min-width:1001px){.mo .p,.mo .two{position:sticky;top:96px}.mo .two .p{position:static}.mo #projects{padding-bottom:22vh}}.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}.two .p{grid-template-columns:1fr;grid-template-rows:1fr auto;margin:0}.two .v{order:-1;min-height:300px}
+@media(max-width:820px){.head{max-width:none;justify-content:flex-end;min-height:92vh;margin-bottom:36px}.p,.two{grid-template-columns:minmax(0,1fr)}.p .v{order:-1}.p{min-height:0}}
+</style>
+
+<style>
+.mq{overflow:hidden;border-block:1px solid var(--line);background:#030705;padding:18px 0}.mq div{display:flex;width:max-content;font-size:clamp(44px,7vw,100px);font-weight:700;line-height:1.15;white-space:nowrap;will-change:transform}.mq span{padding-inline-end:.45em}.mq span:nth-child(even){color:transparent;-webkit-text-stroke:1.500px var(--acc)}
+</style>
+<div class="mq" dir="ltr" aria-hidden="true"><div></div><div></div></div>
+<style>
+.rg{display:grid;grid-template-columns:330px 1fr;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#030705}
+#list{display:grid;background:var(--card);border-inline-end:1px solid var(--line)}
+#list button{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;text-align:start;padding:14px 22px;border:0;border-bottom:1px solid var(--line);background:none;font-size:18px;font-weight:600;min-height:76px}
+#list button:last-child{border-bottom:0}#list small{font:14px var(--mono);color:var(--dim);grid-row:2;grid-column:1;text-align:start}
+#list em{font:500 13px var(--mono);font-style:normal;padding:3px 9px;border:1px solid var(--line);border-radius:4px;color:var(--dim);grid-row:1/3;grid-column:2}
+#list em.lab{color:var(--acc);border-color:var(--acc)}#list button:not([aria-pressed=true]):hover{background:#10231a}
+#list [aria-pressed=true]{background:var(--acc);color:var(--onacc)}#list [aria-pressed=true] :is(small,em){color:inherit;border-color:currentColor}
+.scr{display:flex;flex-direction:column}
+#out{font:15px/1.75 var(--mono);padding:26px;min-height:330px;overflow-wrap:anywhere;white-space:pre-wrap;flex:1}
+#out div{min-height:1.75em}#out .c{color:var(--ink)}#out .o{color:var(--dim)}#out .r{color:var(--red)}#out .b{color:#04110a;background:var(--acc);padding:0 8px;margin-top:6px;width:fit-content}
+.def{display:grid;grid-template-columns:1fr 1fr auto;gap:24px;align-items:end;padding:22px 26px;border-top:1px solid var(--line);background:var(--card)}.def b{display:block;color:var(--acc);margin-bottom:4px}.def p{line-height:1.5;font-size:16px}
+@media(max-width:940px){.rg{grid-template-columns:minmax(0,1fr)}#list{grid-template-columns:1fr 1fr;border:0;border-bottom:1px solid var(--line)}#list button{border-inline-end:1px solid var(--line);padding:12px 14px;font-size:16px}#list button:nth-last-child(2){border-bottom:0}#out{padding:18px;font-size:14px;min-height:380px}.def{grid-template-columns:minmax(0,1fr);align-items:start;padding:18px}}
+@media(max-width:430px){#list em{grid-row:3;grid-column:1;justify-self:start}#list button{grid-template-columns:1fr;align-content:center}}
+</style>
+<section class="sec w" id="attacks">
+<div class="head"><h2 data-ar="اختر <i>هجومك</i>">Pick your <i>attack</i></h2><p class="dim" data-ar="ستة هجمات، من الأمر الأول حتى لحظة الكشف. <bdi>LAB</bdi> نفّذته في معملي، و<bdi>SIM</bdi> محاكاة للعرض.">Six attacks, from the first command to the moment they’re caught. LAB means I ran it in my own lab; SIM is a simulation.</p></div>
+<div class="rg"><div id="list"></div><div class="scr"><div id="out" dir="ltr" role="log" aria-label="Attack output"></div>
+<div class="def"><p><b data-ar="كيف يُكشف">How it’s caught</b><span id="det"></span></p><p><b data-ar="كيف تمنعه">How to stop it</b><span id="fix"></span></p><button class="btn" id="play" data-ar="شغّل">Run it</button></div></div></div>
+<p class="dim" style="font-size:15px;margin-top:14px" data-ar="كل المخرجات معادة التمثيل، والعناوين من نطاقات مخصصة للتوثيق. لا شيء هنا يتصل بنظام حقيقي.">All output is reconstructed and the addresses are reserved for documentation. Nothing here touches a real system.</p>
+</section>
+
+<style>
+.sh{border:1px solid var(--acc);border-radius:6px;overflow:hidden;background:#030705;box-shadow:0 0 70px #2ef28c22}
+.sh .bar{display:flex;gap:9px;align-items:center;padding:12px 18px;background:var(--card);border-bottom:1px solid var(--line);font:14px var(--mono);color:var(--dim)}.bar u{width:12px;height:12px;border-radius:9px;background:var(--line)}.bar u:first-child{background:var(--red)}.bar u:nth-child(3){background:var(--acc)}.bar span{margin-left:10px}
+#tty{height:340px;overflow-y:auto;padding:22px 24px 6px;font:15px/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--dim)}
+#tty .c{color:var(--acc)}
+.sh form{display:flex;align-items:center;gap:10px;padding:6px 24px 18px;font:16px var(--mono);color:var(--acc)}#cmd{flex:1;background:none;border:0;color:var(--ink);font:16px var(--mono);min-height:44px;outline:none;caret-color:var(--acc)}.sh form:focus-within{box-shadow:inset 0 2px var(--acc)}
+#chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;justify-content:flex-start}#chips button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:6px;background:var(--card);font:15px var(--mono)}#chips button:hover{border-color:var(--acc);color:var(--acc)}
+</style>
+<section class="band" id="shell"><div class="sec w">
+<div class="head"><h2 data-ar="التيرمنال <i>لك</i>">The shell is <i>yours</i></h2><p class="dim" data-ar="اكتب <bdi>help</bdi> أو اضغط أي أمر بالأسفل. جرّب <bdi>hack</bdi>.">Type help, or tap a command below. Try hack.</p></div>
+<div class="sh" dir="ltr"><div class="bar"><u></u><u></u><u></u><span>visitor@sabrit0s</span></div><div id="tty" role="log" tabindex="0" aria-label="Terminal output"></div><form id="tf"><label for="cmd">visitor$</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"></form></div><div id="chips" dir="ltr"></div>
+</div></section>
+
+<section class="sec w" id="projects">
+<div class="head"><h2 data-ar="داخل <i>المعمل</i>">Inside the <i>lab</i></h2><p class="dim" data-ar="أدوات ومعامل أبنيها بنفسي.">Tools and rigs I build myself.</p></div>
+
+<article class="p"><div><p class="st" data-ar="دارك ويب · نموذج أولي يعمل">Dark web · working prototype</p><h3 dir="ltr">LeakHunter</h3><p class="dim" data-ar="منصة لمراقبة الدارك ويب للمؤسسات التي لا تتحمل تكلفة خدمات استخبارات التهديدات. تستبعد المحتوى غير الآمن، وتصنّف كل منشور بالذكاء الاصطناعي، وتطابقه مع قائمة مراقبة، وتضع الأخطر أولًا.">A dark web monitor for organisations that can’t afford commercial threat intelligence. It filters unsafe content, classifies each post with AI, matches it to a watchlist and puts the most serious alert first.</p><p class="dim" data-ar="النموذج يعمل الآن على منشورات تجريبية، وجامع بيانات Tor هو الخطوة التالية.">The prototype runs on sample posts; the live Tor collector is next.</p><ul class="tags"><li data-ar="تصنيف بالذكاء الاصطناعي">AI classification</li><li data-ar="تقييم المخاطر">Risk scoring</li><li data-ar="استخبارات التهديدات">Threat intelligence</li></ul></div>
+<div class="v"><p id="stamp" aria-hidden="true"><span data-ar="تم الإمساك به">LEAK CAUGHT</span><small dir="ltr">passwords.txt</small></p><div><img src="leakhunter.webp" width="1500" height="925" alt="LeakHunter dashboard with open alerts, average risk and a queue of threats to review"><small data-ar="لوحة النموذج الأولي. كل البيانات الظاهرة تجريبية.">Prototype dashboard. All data shown is synthetic.</small></div></div></article>
+
+<article class="p"><div><p class="st" data-ar="معمل منزلي · يعمل">Home lab · running</p><h3 data-ar="معمل الاكتشاف بـ Wazuh">Wazuh detection lab</h3><p class="dim" data-ar="خادم Wazuh على Ubuntu وجهاز Kali متصل به كعميل. نفّذت هجوم تخمين كلمات مرور على SSH باستخدام Hydra وتأكدت من اكتشافه، ثم درست حالتين: رسالة تصيّد وحادث فدية بالمحاكاة.">A Wazuh server on Ubuntu with a Kali machine reporting in as an agent. I ran an SSH brute force with Hydra and confirmed the detection, then worked two case studies: a phishing email and a simulated ransomware incident.</p><p class="dim" data-ar="أكتب الآن قواعد اكتشاف خاصة بي.">Now writing my own detection rules for it.</p><ul class="tags"><li>Wazuh</li><li>Ubuntu Server</li><li>Kali Linux</li><li>MITRE ATT&amp;CK</li></ul></div>
+<div class="v" dir="ltr"><svg viewBox="0 0 600 380" role="img" aria-label="Kali attacks over SSH, Wazuh on Ubuntu raises rule 5712">
+<path d="M150 150H440" stroke="var(--red)" stroke-width="3" stroke-dasharray="3 11" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="28" to="0" dur="1s" repeatCount="indefinite"/></path>
+<g><rect x="20" y="82" width="170" height="116" rx="12" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/><rect x="34" y="96" width="142" height="88" rx="5" fill="var(--card)"/><path d="M48 116l10 8-10 8M66 134h24" stroke="var(--red)" stroke-width="3" fill="none"/><path d="M86 198h38l8 26H78z" fill="var(--line)"/><path d="M62 226h86" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/></g>
+<g><rect x="410" y="60" width="150" height="172" rx="12" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/><g fill="var(--card)"><rect x="424" y="76" width="122" height="38" rx="5"/><rect x="424" y="126" width="122" height="38" rx="5"/><rect x="424" y="176" width="122" height="38" rx="5"/></g><g fill="var(--acc)"><circle cx="440" cy="95" r="5"/><circle cx="440" cy="145" r="5"/></g><circle cx="440" cy="195" r="5" fill="var(--red)"/><path d="M462 95h68M462 145h68M462 195h68" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/></g>
+<g fill="var(--ink)" font-size="18" font-weight="600" text-anchor="middle"><text x="105" y="258">Kali, running Hydra</text><text x="485" y="264">Wazuh on Ubuntu</text><text x="300" y="132" font-size="16">SSH logins</text></g>
+<rect x="150" y="296" width="300" height="62" rx="14" fill="var(--red)"/><g fill="#14152b" text-anchor="middle"><text x="300" y="322" font-size="17" font-weight="700">Rule 5712 fired</text><text x="300" y="344" font-size="15">Brute force, MITRE T1110</text></g></svg></div></article>
+
+<div class="two">
+<article class="p"><div><p class="st" data-ar="فريق بنفسجي · قيد البناء، لشبكتي فقط">Purple team · in progress, my own network only</p><h3 dir="ltr">Sabrit0s</h3><p class="dim" data-ar="تطبيق ويندوز بلغة Python لإدارة شبكتي المنزلية واختبار أمانها: اكتشاف الأجهزة، والتحكم في الراوتر، وفحص المنافذ، وتجارب ARP وDNS وWiFi. والهدف أن أنفّذ الهجوم ثم أكتشفه في معمل Wazuh.">A Windows app in Python to manage and test my home network: device discovery, router control, port scanning, and ARP, DNS and WiFi testing. The aim is to attack from the tool and catch it in my Wazuh lab.</p><ul class="tags"><li>Python</li><li data-ar="أمن الشبكات">Network security</li><li>Purple team</li></ul></div>
+<div class="v"><svg viewBox="0 0 480 270" role="img" aria-label="A router linked to four home devices, one flagged"><g stroke="var(--acc)" stroke-width="2.500" opacity=".7"><path d="M240 140L80 66M240 140L86 216M240 140L404 216"/></g><path d="M240 140L400 60" stroke="var(--red)" stroke-width="3" stroke-dasharray="7 8"/><g fill="var(--bg)" stroke="var(--ink)" stroke-width="2.500"><rect x="42" y="38" width="76" height="50" rx="6"/><rect x="66" y="180" width="38" height="68" rx="8"/><rect x="362" y="190" width="84" height="50" rx="6"/></g><path d="M34 94h92M384 250h40" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><circle cx="85" cy="237" r="3" fill="var(--ink)"/><rect x="378" y="28" width="44" height="66" rx="8" fill="var(--red)"/><path d="M400 44v22M400 76v2" stroke="#14152b" stroke-width="6" stroke-linecap="round"/><path d="M200 122V74M280 122V74" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><rect x="176" y="120" width="128" height="46" rx="10" fill="var(--ink)"/><g fill="var(--acc)"><circle cx="198" cy="143" r="5"/><circle cx="216" cy="143" r="5"/></g><circle cx="234" cy="143" r="5" fill="var(--red)"/></svg></div></article>
+<article class="p"><div><p class="st" data-ar="قيد التطوير · صدقة جارية">In development · free for everyone</p><h3 data-ar="الصلاح">AlSalah</h3><p class="dim" data-ar="تطبيق إسلامي مجاني بالكامل بتقنية Flutter: القرآن قراءةً واستماعًا دون إنترنت، والحديث والتفسير ومواقيت الصلاة والأذكار. كل تعديل يمر بفحص واختبارات تلقائية قبل اعتماده.">A completely free Islamic app in Flutter: Quran reading and listening offline, hadith, tafsir, prayer times and adhkar. Every change has to pass automated analysis, tests and a build.</p><ul class="tags"><li>Flutter</li><li>GitHub Actions</li><li data-ar="يعمل دون إنترنت">Offline first</li></ul></div>
+<div class="v"><svg viewBox="0 0 480 270" role="img" aria-label="Crescent moon over a mosque skyline at night"><circle cx="350" cy="72" r="40" fill="var(--ink)"/><circle cx="368" cy="60" r="36" fill="color-mix(in srgb,var(--acc) 13%,var(--card))"/><g fill="var(--ink)"><circle cx="70" cy="50" r="2.500"/><circle cx="160" cy="30" r="2"/><circle cx="430" cy="130" r="2.500"/><circle cx="260" cy="40" r="2"/></g><path d="M0 270v-52h60v-20h44v20h270v-30h46v30h60v52z" fill="var(--acc)" opacity=".35"/><path d="M130 270v-76h26c0-54 40-66 74-96 34 30 74 42 74 96h26v76z" fill="var(--acc)"/><path d="M230 98V78M92 270V110l10-26 10 26v160zM348 270V110l10-26 10 26v160z" fill="var(--acc)" stroke="var(--acc)" stroke-width="4"/><path d="M84 146h36M340 146h36" stroke="var(--acc)" stroke-width="9"/><path d="M208 270v-34c0-14 12-20 22-30 10 10 22 16 22 30v34zM154 270v-24c0-8 6-12 12-18 6 6 12 10 12 18v24zM282 270v-24c0-8 6-12 12-18 6 6 12 10 12 18v24z" fill="var(--bg)"/></svg></div></article>
+</div></section>
+
+<style>
+.fl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.fl article{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:30px;display:flex;flex-direction:column;gap:12px}.fl .mono{color:var(--red);font-size:15px}.fl h3{font-size:30px}.fl dl{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:16px}.fl dt{color:var(--acc);font-weight:600}
+@media(min-width:1001px){.mo .fl{display:flex;width:max-content}.mo .fl article{width:min(760px,62vw);min-height:58vh;padding:52px;gap:20px}.mo .fl h3{font-size:clamp(60px,8vw,120px)}.mo .fl p{font-size:22px;max-width:40ch}}
+@media(max-width:940px){.fl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="files"><div class="sec w"><div class="head"><h2 data-ar="ملفات <i>شرّحتها</i>">Case files I <i>took apart</i></h2><p class="dim" data-ar="هجمات حقيقية هزّت العالم، حللت كيف دخلت وأين كان يمكن إيقافها.">Real attacks, analysed for how they got in and where they could have been stopped.</p></div>
+<div class="fl">
+<article><p class="mono" dir="ltr">MS17-010 / EternalBlue</p><h3 dir="ltr">WannaCry</h3><p class="dim" data-ar="دودة فدية انتشرت عام 2017 عبر ثغرة في SMBv1 دون أي نقرة من الضحية.">Ransomware that spread itself in 2017 through an SMBv1 flaw, with no click needed.</p><dl><dt data-ar="نقطة الإيقاف">Where to stop it</dt><dd class="dim" data-ar="تحديث النظام، وتعطيل SMBv1، وعزل الأجهزة">Patch, disable SMBv1, isolate hosts</dd></dl></article>
+<article><p class="mono" dir="ltr">CVE-2017-5638 / Apache Struts</p><h3 dir="ltr">Equifax</h3><p class="dim" data-ar="ثغرة معروفة في تطبيق ويب لم تُحدَّث، فتسربت بيانات نحو 147 مليون شخص.">A known web app flaw left unpatched, exposing data on about 147 million people.</p><dl><dt data-ar="نقطة الإيقاف">Where to stop it</dt><dd class="dim" data-ar="إدارة التحديثات، ومراقبة خروج البيانات">Patch management, watching outbound data</dd></dl></article>
+<article><p class="mono" dir="ltr">SQL injection + REST API</p><h3 dir="ltr">wp2shell</h3><p class="dim" data-ar="ثغرتان مرتبطتان في WordPress. حللت الفكرة من الجانب الدفاعي وشرحتها بالعربية.">Two linked WordPress flaws. I worked through the concept from the defender’s side and explained it in Arabic.</p><dl><dt data-ar="نقطة الإيقاف">Where to stop it</dt><dd class="dim" data-ar="تحديث WordPress، ومراقبة طلبات REST">Update WordPress, watch REST requests</dd></dl></article>
+</div></div></section>
+
+<style>
+.ce{display:grid;grid-template-columns:1fr 1fr;gap:24px}.ce article{padding:clamp(26px,3.500vw,46px);border-radius:6px;background:var(--acc);color:var(--onacc);min-height:270px;display:flex;flex-direction:column;gap:10px}.ce article+article{background:var(--card);color:var(--ink);border:1px solid var(--line)}.ce h3{margin-top:auto}.ce .n{font-size:clamp(56px,8vw,96px);line-height:1;font-weight:700;letter-spacing:-.04em}
+.cl{display:grid;grid-template-columns:1fr 1fr;gap:24px clamp(24px,5vw,70px);margin-top:48px}.cl h3{font-size:24px;margin-bottom:14px}.cl li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;padding:15px 0;border-top:1px solid var(--line);font-size:19px}.cl span{font-size:16px;color:var(--dim)}.cl li span{color:var(--acc)}.cl li span::before{content:"✓ "}
+@media(max-width:700px){.ce,.cl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec w" id="courses"><div class="head"><h2 data-ar="كورسات <i>خلّصتها</i>">Courses I <i>cleared</i></h2></div>
+<div class="ce"><article><p class="n" id="pct">89.5%</p><h3 dir="ltr" style="text-align:start">HCIA-Security</h3><p data-ar="NTI وهواوي · 80 ساعة · جدران نارية وNAT وVPN/IPsec">NTI and Huawei · 80 hours · firewalls, NAT, VPN/IPsec</p></article>
+<article><p class="n">DEPI</p><h3 data-ar="محلل استجابة للحوادث السيبرانية">Cyber Security Incident Response Analyst</h3><p class="dim" data-ar="مبادرة رواد مصر الرقمية · نوفمبر 2025 – يوليو 2026">Digital Egypt Pioneers Initiative · Nov 2025 – Jul 2026</p></article></div>
+<div class="cl"><div><h3 data-ar="الفريق الأحمر: هجوم">Red team</h3><ul><li><bdi>CEH</bdi> <span data-ar="كورس مكتمل">Course completed</span></li><li><bdi>eJPT</bdi> <span data-ar="كورس مكتمل">Course completed</span></li><li><bdi>OSCP</bdi> <span data-ar="كورس مكتمل">Course completed</span></li><li><bdi>Burp Suite Academy</bdi> <span data-ar="كورس مكتمل">Course completed</span></li></ul></div>
+<div><h3 data-ar="الفريق الأزرق: دفاع">Blue team</h3><ul><li><bdi>eCIR</bdi> <span data-ar="كورس مكتمل">Course completed</span></li><li><bdi>SANS SEC450</bdi> <span data-ar="كورس مكتمل">Course completed</span></li><li><bdi>TryHackMe SOC</bdi> <span data-ar="مسار مكتمل">Track completed</span></li><li><bdi>CompTIA Security+</bdi> <span data-ar="كورس مكتمل">Course completed</span></li><li><bdi>CCNA</bdi> <span data-ar="كورس مكتمل">Course completed</span></li></ul></div></div></section>
+
+<style>
+#contact{background:var(--acc);color:var(--onacc)}#contact i{color:inherit}#contact h2{font-size:clamp(44px,8vw,104px);max-width:11ch}[lang=ar] #contact h2{max-width:none}
+#contact .r{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;margin-top:44px}#contact p{max-width:46ch;font-size:19px}
+.mail{display:flex;flex-wrap:wrap;gap:12px}.mail a{display:inline-flex;align-items:center;min-height:64px;padding:0 34px;font-size:20px;border-radius:99px;border:2px solid var(--onacc);background:none;text-decoration:none;font-weight:600}.mail a:hover{background:var(--onacc);color:var(--acc)}
+footer.w{padding-block:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:15px}
+@media(max-width:820px){#contact .r{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="contact"><div class="sec w"><h2 data-ar="انتهى <i>الاتصال</i>">Connection <i>closed</i></h2>
+<div class="r"><p data-ar="عندك فكرة هجوم أجرّبها في المعمل، أو أداة نبنيها معًا؟ راسلني. أعمل فقط على أنظمة أملكها أو لدي إذن بها.">Got an attack I should try in the lab, or a tool to build together? Message me. I only touch systems I own or have permission to test.</p>
+<div class="mail"><a href="https://www.linkedin.com/in/sabrit0s/">LinkedIn</a><a href="https://github.com/Sabrit0s">GitHub</a></div></div></div></section>
+</main>
+<footer class="w dim"><span dir="ltr">© 2026 Ahmed Sabry / Sabrit0s</span><a href="#top" data-ar="العودة للأعلى">Back to top</a></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>{
+const $=i=>document.getElementById(i),R=document.documentElement,still=matchMedia('(prefers-reduced-motion:reduce)').matches||(()=>{try{return localStorage.getItem('motion')==='off'}catch{}})();
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},load=k=>{try{return localStorage.getItem(k)}catch{}};
+const els=[...document.querySelectorAll('[data-ar]')];els.forEach(e=>e.dataset.en=e.innerHTML);
+let ar=false,cur=0,timer=0;let fx=()=>{};
+// each attack: name, name (Arabic), ATT&CK id, LAB or SIM, output lines [style, text], caught en/ar, fix en/ar
+const A=[
+['SSH brute force','تخمين كلمات مرور SSH','T1110','LAB',[['c','$ hydra -L users.txt -P words.txt ssh://192.0.2.10'],['o','[DATA] attacking ssh://192.0.2.10:22'],['r','Invalid user admin from 192.0.2.24'],['r','Invalid user oracle from 192.0.2.24'],['r','Invalid user backup from 192.0.2.24'],['o','... 8 failures inside 2 minutes'],['b','WAZUH rule 5712: sshd brute force']],'Wazuh rule 5712 links repeated failed logins from one address.','قاعدة <bdi>5712</bdi> في Wazuh تربط محاولات الدخول الفاشلة من عنوان واحد.','Use keys instead of passwords, and block repeat offenders.','استخدم مفاتيح بدل كلمات المرور، واحظر العناوين المتكررة.'],
+['Phishing email','رسالة تصيّد','T1566','LAB',[['c','$ open inbox/urgent-password-reset.eml'],['o','From:   "IT Support" <help@it-supp0rt.example>'],['o','Link:   http://login.it-supp0rt.example/reset'],['r','SPF: fail    DKIM: none    DMARC: fail'],['r','Domain does not match the display name'],['b','VERDICT: phishing, sender blocked']],'The headers give it away: failed SPF and DMARC, and a lookalike domain.','الترويسات تفضحها: فشل SPF وDMARC، ونطاق مزيّف مشابه.','Enforce DMARC, use MFA, and make reporting one click.','فعّل DMARC والمصادقة الثنائية، وسهّل الإبلاغ عن الرسائل.'],
+['Ransomware','هجوم فدية','T1486','LAB',[['c','$ ./simulate-ransomware --target ~/decoy-files'],['r','report.docx   ->  report.docx.locked'],['r','budget.xlsx   ->  budget.xlsx.locked'],['r','photos.zip    ->  photos.zip.locked'],['o','README_RESTORE.txt created'],['o','WAZUH rule 550: integrity checksum changed'],['b','HOST ISOLATED: restoring from backup']],'File integrity monitoring sees many files change within seconds.','مراقبة سلامة الملفات ترصد تغيّر ملفات كثيرة خلال ثوانٍ.','Keep offline backups, limit permissions, isolate fast.','احتفظ بنسخ احتياطية غير متصلة، وقلّل الصلاحيات، واعزل الجهاز بسرعة.'],
+['Port scan','فحص المنافذ','T1046','SIM',[['c','$ nmap -sV 192.0.2.10'],['o','PORT     STATE  SERVICE'],['o','22/tcp   open   ssh'],['o','80/tcp   open   http'],['r','3306/tcp open   mysql   <- should not be public'],['b','FIREWALL: one source, 1000 ports, 4 seconds']],'One source touching hundreds of ports in seconds stands out in firewall logs.','عنوان واحد يطرق مئات المنافذ في ثوانٍ يظهر بوضوح في سجلات الجدار الناري.','Close what you don’t use and keep databases off the internet.','أغلق ما لا تستخدمه، وأبعد قواعد البيانات عن الإنترنت.'],
+['ARP spoofing','انتحال ARP','T1557.002','SIM',[['c','$ start arp-spoof --lab-network'],['o','gateway 192.0.2.1 is at aa:aa:aa:00:00:01'],['r','gateway 192.0.2.1 is at bb:bb:bb:00:00:66'],['r','victim traffic now passes through the attacker'],['o','one MAC address claims two IP addresses'],['b','ALERT: gateway MAC changed']],'The gateway’s MAC address changes, or one MAC claims two IPs.','عنوان MAC الخاص بالبوابة يتغير، أو يدّعي جهاز واحد عنوانين.','Turn on dynamic ARP inspection and encrypt everything.','فعّل Dynamic ARP Inspection، وشفّر كل الاتصالات.'],
+['SQL injection','حقن SQL','T1190','SIM',[['c',"login> ' OR '1'='1"],['o',"SELECT * FROM users WHERE name='' OR '1'='1'"],['r','condition is always true'],['r','logged in as: admin'],['o','web log: quote and OR found in a login field'],['b','WAZUH rule 31103: SQL injection attempt']],'SQL keywords inside form fields show up in the web server log.','كلمات SQL داخل حقول النماذج تظهر في سجل خادم الويب.','Use parameterised queries so input is never run as code.','استخدم استعلامات بمعاملات حتى لا يُنفَّذ الإدخال كأنه كود.']];
+$('list').innerHTML=A.map((a,i)=>`<button data-i="${i}"><span></span><small dir="ltr">${a[2]}</small><em class="${a[3]==='LAB'?'lab':''}">${a[3]}</em></button>`).join('');
+const add=(box,c,t)=>{const d=document.createElement('div');d.className=c;d.textContent=t;box.append(d);return d};
+const info=()=>{const a=A[cur];[...$('list').children].forEach((b,i)=>{b.setAttribute('aria-pressed',i===cur);b.firstChild.textContent=A[i][ar?1:0]});$('det').innerHTML=a[ar?6:5];$('fix').innerHTML=a[ar?8:7]};
+const run=(i,slow)=>{clearInterval(timer);cur=i;info();$('out').textContent='';const L=A[i][4];if(slow)fx('hit');if(!slow||still){L.forEach(l=>add($('out'),...l));return}
+ let n=0,k=0,d;timer=setInterval(()=>{if(n>=L.length){clearInterval(timer);return}const[c,t]=L[n];
+  if(c==='c'){d??=add($('out'),c,'');k+=2;d.textContent=t.slice(0,k);if(k<t.length)return;d=undefined;k=0;n++}
+  else if(++k>10){add($('out'),c,t);k=0;n++;if(c==='b')fx('ok')}},32)};
+$('list').onclick=e=>{const b=e.target.closest('button');if(b)run(+b.dataset.i,true)};
+$('play').onclick=()=>run(cur,true);
+const paint=info;
+
+// terminal
+const tty=$('tty'),hist=[];let hp=0,ht=0;
+const say=(t,c='')=>{add(tty,c,t);tty.scrollTop=tty.scrollHeight};
+const CMD={
+help:()=>['whoami    who is behind this','attacks   list the attacks','run 1     launch attack 1 to 6','lab       what is in the lab','courses   what I have cleared','contact   where to find me','hack      you know you want to','clear     wipe the screen'],
+whoami:()=>['Ahmed Sabry, also known as Sabrit0s','Breaks his own lab, then writes the rule that catches it.'],
+attacks:()=>A.map((a,i)=>`${i+1}  ${a[0].padEnd(17)}${a[2].padEnd(11)}${a[3]}`),
+lab:()=>['wazuh     Ubuntu Server, watching everything','kali      attacker, also a Wazuh agent','sabrit0s  Python tool, in progress','leakhunter  dark web monitor, prototype'],
+courses:()=>['[x] HCIA-Security, 89.5%','[x] DEPI Incident Response Analyst','[x] CEH course','[x] eJPT course','[x] OSCP course','[x] Burp Suite Academy','[x] eCIR course','[x] SANS SEC450 course','[x] TryHackMe SOC track','[x] Security+ course','[x] CCNA course'],
+contact:()=>['linkedin  linkedin.com/in/sabrit0s','github    github.com/Sabrit0s'],
+sudo:()=>['visitor is not in the sudoers file. This incident will be reported.'],
+ls:()=>['attacks  courses  lab  secrets.txt'],cat:()=>['Permission denied. Nice try.'],exit:()=>['There is no exit.']};
+const hack=()=>{const L=['Scanning the page...','Bypassing the firewall ##########','Decrypting secrets.txt ##########','ACCESS GRANTED','','secrets.txt: patch your systems.'];if(still){L.forEach(l=>say(l,l==='ACCESS GRANTED'?'c':''));return}let i=0;ht=setInterval(()=>{say(L[i],L[i]==='ACCESS GRANTED'?'c':'');if(++i===L.length)clearInterval(ht)},450)};
+const exec=v=>{clearInterval(ht);v=v.trim();say('visitor$ '+v,'c');if(!v)return;hist.push(v);hp=hist.length;const[c,x]=v.toLowerCase().split(/\s+/);
+ if(c==='clear')tty.textContent='';else if(c==='hack'){fx('hack');hack()}
+ else if(c==='run'){const n=+x;if(A[n-1]){A[n-1][4].forEach(l=>say(l[1],l[0]==='b'?'c':''))}else say('usage: run 1 to 6')}
+ else if(Object.hasOwn(CMD,c))CMD[c]().forEach(l=>say(l));else say(c+': command not found. Type help.')};
+$('tf').onsubmit=e=>{e.preventDefault();exec($('cmd').value);$('cmd').value=''};
+$('cmd').onkeydown=e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();hp=Math.max(0,Math.min(hist.length,hp+(e.key==='ArrowUp'?-1:1)));$('cmd').value=hist[hp]||''}};
+$('chips').innerHTML=['help','whoami','attacks','run 3','courses','contact','hack','clear'].map(c=>`<button>${c}</button>`).join('');
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b)exec(b.textContent)};
+exec('whoami');exec('help');
+
+const setLang=v=>{ar=v;R.lang=v?'ar':'en';R.dir=v?'rtl':'ltr';els.forEach(e=>e.innerHTML=v?e.dataset.ar:e.dataset.en);$('lang').textContent=v?'EN':'ع';$('lang').setAttribute('aria-label',v?'Switch to English':'التبديل إلى العربية');paint();window.ScrollTrigger?.refresh()};
+$('lang').onclick=()=>{setLang(!ar);save('lang',ar?'ar':'en')};
+
+
+
+$('look').setAttribute('aria-pressed',!still);if(still)$('look').style.opacity=.5;
+$('look').onclick=()=>{save('motion',still?'on':'off');location.reload()};
+const words=['HYDRA','WAZUH','KALI LINUX','PYTHON','MITRE ATT&CK','LEAKHUNTER','ARP','DNS','SQLI','PHISHING','RANSOMWARE'];
+const mq=[...document.querySelectorAll('.mq div')];mq.forEach((m,i)=>m.innerHTML=[0,1].map(()=>(i?[...words].reverse():words).map(w=>`<span>${w.replace('&','&amp;')}</span>`).join('')).join(''));
+setLang(load('lang')==='ar');run(0,false);
+
+// ---- particle field: one cloud of points that morphs into a new shape for each section
+const N=innerWidth<800?5200:11000,rnd=Math.random;
+const flat=(paint,depth=.16)=>{const c=document.createElement('canvas');c.width=c.height=240;const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle=x.strokeStyle='#fff';x.lineCap=x.lineJoin='round';paint(x);
+ const d=x.getImageData(0,0,240,240).data,hit=[];for(let i=0;i<57600;i++)if(d[i*4+3]>128)hit.push(i);
+ const o=new Float32Array(N*3);for(let i=0;i<N;i++){const p=hit[rnd()*hit.length|0];o[i*3]=(p%240+rnd())/120-1;o[i*3+1]=1-(p/240+rnd())/120;o[i*3+2]=(rnd()-.5)*depth*2}return o};
+const make=fn=>{const o=new Float32Array(N*3);for(let i=0;i<N;i++)o.set(fn(i),i*3);return o};
+const sph=(i,n=N)=>{const y=1-2*(i+.5)/n,q=Math.sqrt(1-y*y),a=i*2.39996;return[q*Math.cos(a),y,q*Math.sin(a)]};
+const era=(x,f)=>{x.globalCompositeOperation='destination-out';f();x.globalCompositeOperation='source-over'};
+const spikes=Array.from({length:26},(_,i)=>sph(i,26));
+const SH=[
+ make(i=>i%9?sph(i):(()=>{const a=rnd()*6.283,k=1.28+rnd()*.03;return[Math.cos(a)*k,Math.sin(a)*k*.34,Math.sin(a)*k*.94]})()),            // globe with an orbit
+ flat(x=>{x.beginPath();x.ellipse(120,98,84,80,0,0,7);x.fill();x.beginPath();x.roundRect(72,150,96,66,16);x.fill();                          // skull
+  era(x,()=>{x.beginPath();x.ellipse(86,112,24,27,.2,0,7);x.ellipse(154,112,24,27,-.2,0,7);x.fill();x.beginPath();x.moveTo(120,138);x.lineTo(108,164);x.lineTo(132,164);x.fill();x.lineWidth=5;for(const k of[88,104,120,136,152]){x.beginPath();x.moveTo(k,182);x.lineTo(k,216);x.stroke()}})},.22),
+ flat(x=>{x.lineWidth=26;x.beginPath();x.moveTo(40,62);x.lineTo(104,120);x.lineTo(40,178);x.stroke();x.beginPath();x.moveTo(126,184);x.lineTo(206,184);x.stroke()}), // prompt
+ make(i=>{const g=()=>(rnd()*5|0)/2-1,p=[g(),g(),g()].map(v=>v*.74);p[i%3]=(rnd()*2-1)*.74;return p}),                                           // server lattice
+ make(i=>{if(i%5<3)return sph(i).map(v=>v*.68);const q=spikes[i%26],k=.68+rnd()*.42,w=k>1.02?.09:.018;return q.map(v=>v*k+(rnd()-.5)*w*2)}),    // virus
+ flat(x=>{x.lineWidth=24;x.beginPath();x.arc(120,84,46,Math.PI,0);x.moveTo(74,84);x.lineTo(74,118);x.moveTo(166,84);x.lineTo(166,118);x.stroke();x.beginPath();x.roundRect(46,110,148,108,16);x.fill();era(x,()=>{x.beginPath();x.arc(120,154,15,0,7);x.fill();x.fillRect(113,158,14,32)})},.2)]; // padlock
+const SPIN=[1,0,0,1,1,0],COL=[[.18,.95,.55],[1,.27,.44],[.18,.95,.55],[.25,.85,.75],[1,.27,.44],[.18,.95,.55]];
+const heads=[$('top'),...['attacks','shell','projects','files','courses'].map(i=>document.querySelector('#'+i+' .head'))];
+const fxs={burst:0,kick:0,flash:0,alpha:1,intro:1},ms={x:9,y:9,tx:9,ty:9};
+const cvs=$('gl'),gl=cvs.getContext('webgl',{alpha:true,antialias:false});
+let frame=()=>{};
+if(gl){
+ const sh=(t,c)=>{const o=gl.createShader(t);gl.shaderSource(o,c);gl.compileShader(o);return o},P=gl.createProgram();
+ gl.attachShader(P,sh(gl.VERTEX_SHADER,`attribute vec3 a,b;attribute float s;uniform float m,t,u,k,sc,asp,dp,ry;uniform vec2 of,mo;varying float d,q;
+ void main(){float w=clamp(m*1.7-s*.7,0.,1.);w=w*w*(3.-2.*w);vec3 p=mix(a,b,w);float z=sin(w*3.1416);
+ p+=z*.75*vec3(sin(s*91.+t*1.4+p.y*3.),cos(s*57.+t),sin(s*133.+t*1.2));p+=.014*vec3(sin(t*2.+s*80.),cos(t*1.7+s*60.),0.);
+ p*=1.+u*(.4+5.*s*s);p+=k*.35*vec3(sin(s*300.),cos(s*410.),sin(s*170.));
+ float c=cos(ry),n=sin(ry);p=vec3(p.x*c+p.z*n,p.y,p.z*c-p.x*n);float e=3.3/max(.35,3.3-p.z);
+ vec2 g=vec2(p.x*sc*e/asp,p.y*sc*e)+of;vec2 r=(g-mo)*vec2(asp,1.);float l=dot(r,r);g+=normalize(r+.0001)*.13*exp(-l*22.)/vec2(asp,1.);
+ gl_Position=vec4(g,0.,1.);gl_PointSize=dp*e*(1.1+1.7*s);d=smoothstep(-1.3,1.,p.z);q=s;}`));
+ gl.attachShader(P,sh(gl.FRAGMENT_SHADER,`precision mediump float;uniform vec3 co;uniform float al;varying float d,q;void main(){float r=length(gl_PointCoord-.5);if(r>.5)discard;gl_FragColor=vec4(mix(co,vec3(1.),step(.94,q)*.8),1.)*al*(.18+.82*d)*(1.-r*1.3);}`));
+ gl.linkProgram(P);gl.useProgram(P);const U=n=>gl.getUniformLocation(P,n),u={};for(const n of['m','t','u','k','sc','asp','dp','ry','of','mo','co','al'])u[n]=U(n);
+ const buf=SH.map(d=>{const o=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,o);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);return o});
+ const bs=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bs);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(N).map(()=>rnd()),gl.STATIC_DRAW);
+ const at=(n,b,z)=>{const l=gl.getAttribLocation(P,n);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,z,gl.FLOAT,false,0,0)};at('s',bs,1);
+ gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
+ let W=0,H=0,dpr=1,smo=0,al=1;const size=()=>{dpr=Math.min(1.5,devicePixelRatio||1);W=innerWidth;H=innerHeight;cvs.width=W*dpr;cvs.height=H*dpr;gl.viewport(0,0,cvs.width,cvs.height)};size();addEventListener('resize',size);
+ const lerp=(a,b,k)=>a+(b-a)*k,cl=v=>Math.max(0,Math.min(1,v));
+ frame=T=>{const t=T/1000,asp=W/H,small=W<=1000,dir=ar?-1:1;let i=0;const R=heads.map(h=>h.getBoundingClientRect());R.forEach((q,n)=>{if(q.top<H*.98)i=n});
+  const f=Math.max(0,i-1),raw=i?cl((H*.98-R[i].top)/(H*.62)):1;smo=still?raw:raw;
+  const pos=n=>n?(small?[0,.3,Math.min(.5,asp*.82)]:[.5*dir,0,.66]):(small?[0,-.12-2*(0-R[0].top-0)/-H*0,asp*.62]:[0,-.05,.655]);
+  const A0=pos(f),B0=pos(i);if(small&&f===0)A0[1]=1-2*(R[0].top+R[0].height*.46)/H;if(small&&i===0)B0[1]=1-2*(R[0].top+R[0].height*.46)/H;
+  const ang=n=>SPIN[n]?((t*.32+3.14)%6.283)-3.14:Math.sin(t*.7)*.55;
+  const want=i===0?1:.1+.9*cl((R[i].bottom-H*.12)/(H*.45));al=still?want:lerp(al,want,.12);
+  ms.x=lerp(ms.x,ms.tx,.14);ms.y=lerp(ms.y,ms.ty,.14);
+  at('a',buf[f],3);at('b',buf[i],3);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.uniform1f(u.m,smo);gl.uniform1f(u.t,t);gl.uniform1f(u.u,fxs.burst+fxs.intro*0);gl.uniform1f(u.k,fxs.kick);gl.uniform1f(u.sc,lerp(A0[2],B0[2],smo));gl.uniform1f(u.asp,asp);gl.uniform1f(u.dp,dpr*(small?1.05:1.35));gl.uniform1f(u.ry,lerp(ang(f),ang(i),smo)+(still?0:ms.x<5?ms.x*.35:0));
+  gl.uniform2f(u.of,lerp(A0[0],B0[0],smo),lerp(A0[1],B0[1],smo));gl.uniform2f(u.mo,ms.x,ms.y);
+  const c=[0,1,2].map(n=>lerp(lerp(COL[f][n],COL[i][n],smo),[1,.27,.44][n],fxs.flash));gl.uniform3f(u.co,...c);gl.uniform1f(u.al,al*fxs.alpha);gl.drawArrays(gl.POINTS,0,N)};
+}
+const G=window.gsap,ST=window.ScrollTrigger,H=document.documentElement;
+if(still||!G||!ST){H.classList.remove('boot');const d=()=>frame(0);d();addEventListener('scroll',d,{passive:true});addEventListener('resize',d)}
+else{
+ H.classList.add('mo');G.registerPlugin(ST);
+ let lenis;if(window.Lenis&&matchMedia('(pointer:fine)').matches){lenis=new Lenis({lerp:.11});lenis.on('scroll',ST.update);G.ticker.lagSmoothing(0)}
+ G.ticker.add(t=>{lenis?.raf(t*1000);if(!document.hidden)frame(t*1000)});
+ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const q=document.querySelector(a.getAttribute('href'));if(!q)return;e.preventDefault();lenis?lenis.scrollTo(q,{duration:1.6}):q.scrollIntoView({behavior:'smooth'})}));
+ fx=k=>{if(k==='ok')G.fromTo(fxs,{kick:.5},{kick:0,flash:0,duration:1.1,ease:'expo.out'});else G.timeline().to(fxs,{kick:k==='hack'?2.6:.8,flash:1,duration:.16}).to(fxs,{kick:0,flash:k==='hack'?0:.8,duration:1.5,ease:'elastic.out(1,.5)'});
+  const box=document.querySelector(k==='hack'?'main':'.rg');box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake')};
+
+ // decode text: Latin letters scramble into place, Arabic wipes in so its letters stay joined
+ const GL='01<>/#$%&@*+=?!ابتثجسصعقكن'.slice(0,17);
+ const decode=(el,dur=1.1)=>{if(ar){G.fromTo(el,{clipPath:'inset(-20% 0 -20% 100%)',x:50},{clipPath:'inset(-20% -5% -20% -5%)',x:0,duration:dur,ease:'expo.out',clearProps:'clipPath,transform'});return}
+  const w=document.createTreeWalker(el,4),ns=[];while(w.nextNode())ns.push([w.currentNode,w.currentNode.data]);const len=ns.reduce((a,n)=>a+n[1].length,0),o={p:0};el.style.minHeight=el.offsetHeight+'px';
+  G.to(o,{p:1,duration:dur,ease:'power2.out',onUpdate(){if(ar)return;let k=0;const e=o.p*(len+4);ns.forEach(n=>{n[0].data=[...n[1]].map(c=>{k++;return c===' '||k<e-3?c:k<e+5?GL[rnd()*GL.length|0]:'\u2007'}).join('')})},onComplete(){ns.forEach(n=>n[0].data=n[1]);el.style.minHeight=''}})};
+
+ G.set('#me,#gh',{xPercent:-50,x:0});
+ // opening
+ const enter=()=>{const h=document.querySelector('h1'),tl=G.timeline();
+  tl.call(()=>{decode(h.children[0],1.3);decode(h.children[1],1.6)},null,0)
+   .from(h.children[0],{xPercent:-60,opacity:0,duration:1.1,ease:'expo.out'},0).from(h.children[1],{xPercent:60,opacity:0,duration:1.1,ease:'expo.out'},.1)
+   .fromTo(fxs,{burst:2.6,alpha:0},{burst:0,alpha:1,duration:2.1,ease:'expo.out'},0)
+   .fromTo('#me',{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:1.5,ease:'power2.inOut',clearProps:'clipPath'},.25)
+   .fromTo('#scan',{top:()=>$('me').offsetTop,opacity:1},{top:()=>$('me').offsetTop+$('me').offsetHeight,duration:1.5,ease:'power2.inOut'},.25).to('#scan',{opacity:0,duration:.25},1.65)
+   .from('.foot>*,.open',{y:40,opacity:0,stagger:.12,duration:.9,ease:'expo.out'},.9).from('header',{y:-90,duration:.9,ease:'expo.out'},.8);
+  // photo glitch: two-frame slices, every few seconds
+  const gz=()=>{const y=rnd()*70,hh=5+rnd()*16;G.timeline({onComplete:()=>G.delayedCall(2.5+rnd()*3,gz)}).set('#gh',{opacity:1,clipPath:`inset(${y}% 0 ${100-y-hh}% 0)`,marginLeft:26}).set('#gh',{clipPath:`inset(${(y+30)%80}% 0 ${Math.max(0,60-y)}% 0)`,marginLeft:-22},.07).set('#gh',{clipPath:`inset(${(y+55)%85}% 0 6% 0)`,marginLeft:12},.14).set('#gh',{opacity:0,marginLeft:0},.21)};G.delayedCall(3,gz)};
+ if(H.classList.contains('boot')){try{sessionStorage.setItem('in','1')}catch{}
+  fxs.alpha=0;[...document.querySelectorAll('#boot b')].forEach((b,i)=>b.style.left=i*100/6+'%');
+  const L=['> booting sabrit0s...','> loading lab: wazuh, kali, leakhunter','> spoofing nothing, breaking everything','> visitor detected','> ACCESS GRANTED'],o={v:0};let said=0,done=false;
+  const open=()=>{if(done)return;done=true;G.killTweensOf(o);G.timeline({onComplete:()=>H.classList.remove('boot')}).to('#boot div',{opacity:0,duration:.18}).to('#boot b',{yPercent:-101,duration:.85,stagger:{each:.06,from:'center'},ease:'expo.inOut'},.05).call(enter,null,.4)};
+  G.to(o,{v:100,duration:2,ease:'power3.inOut',onUpdate(){$('pc').textContent=Math.round(o.v);while(said<L.length&&o.v>=[1,18,45,75,96][said]){const d=document.createElement('div');d.style.cssText='position:static;padding:0;display:block';d.textContent=L[said++];$('bl').append(d)}},onComplete:()=>G.delayedCall(.25,open)});
+  $('boot').onclick=open;addEventListener('keydown',open,{once:true})
+ }else enter();
+
+ // scroll
+ G.to('#bar',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.2}});
+ let vel=0;ST.create({onUpdate:q=>vel=q.getVelocity()});const mx=[0,0];
+ G.ticker.add((t,dt)=>{vel*=.93;mq.forEach((m,i)=>{const w=m.scrollWidth/2;if(!w)return;mx[i]=(mx[i]+dt*(.07+Math.min(1.1,Math.abs(vel)/2600)))%w;m.style.transform=`translateX(${i?mx[i]-w:-mx[i]}px) skewX(${Math.max(-14,Math.min(14,vel/220))}deg)`})});
+ document.querySelectorAll('.head h2,#contact h2').forEach(h=>ST.create({trigger:h,start:'top 78%',onEnter:()=>decode(h),onEnterBack:()=>decode(h,.7)}));
+ G.utils.toArray('.head p').forEach(p=>G.from(p,{y:60,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:p,start:'top 92%'}}));
+ G.from('.rg',{y:140,rotationX:-24,transformPerspective:1300,transformOrigin:'50% 0',opacity:.2,ease:'none',clearProps:'transform',scrollTrigger:{trigger:'.rg',start:'top 100%',end:'top 45%',scrub:.6}});
+ ST.create({trigger:'.rg',start:'top 55%',once:true,onEnter:()=>run(0,true)});
+ G.from('.sh',{scale:.72,y:120,ease:'none',scrollTrigger:{trigger:'.sh',start:'top 100%',end:'top 40%',scrub:.6}});
+ G.from('#chips button',{y:40,opacity:0,stagger:.05,ease:'back.out(2)',scrollTrigger:{trigger:'#chips',start:'top 96%'}});
+ G.from('.ce article',{y:160,rotation:i=>i?7:-7,opacity:0,stagger:.12,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'.ce',start:'top 85%'}});
+ const pc={v:0};G.to(pc,{v:89.5,duration:2,ease:'expo.out',onUpdate:()=>$('pct').textContent=pc.v.toFixed(1)+'%',scrollTrigger:{trigger:'#pct',start:'top 88%'}});
+ G.utils.toArray('.cl li').forEach((l,i)=>G.from(l,{x:()=>(ar?1:-1)*70,opacity:0,duration:.8,delay:i%4*.06,ease:'expo.out',scrollTrigger:{trigger:l,start:'top 95%'}}));
+ G.from('#contact .sec',{yPercent:30,ease:'none',scrollTrigger:{trigger:'#contact',start:'top bottom',end:'top 30%',scrub:true}});
+ const mm=G.matchMedia();
+ mm.add('(min-width:1001px)',()=>{
+  G.timeline({scrollTrigger:{trigger:'#top',start:'top 70px',end:'+=150%',pin:true,scrub:.5,anticipatePin:1}})
+   .fromTo('h1',{letterSpacing:'-.055em'},{letterSpacing:'.02em',ease:'none',duration:.42},0).to('h1',{scaleX:1.9,opacity:0,ease:'power1.in',duration:.42},0).to('.fig',{scale:1.45,yPercent:16,ease:'none',duration:.5},0).to('.fig',{opacity:0,duration:.2},.28).to('.foot',{y:120,opacity:0,duration:.25},0).to(fxs,{burst:1.5,ease:'power2.in',duration:.5},0).fromTo('#cap',{opacity:0,scale:.6},{opacity:1,scale:1,duration:.16,ease:'power2.out'},.44).to('#cap',{opacity:0,scale:1.7,duration:.14,ease:'power2.in'},.82).set({},{},1);
+  ST.create({trigger:'#attacks',start:'top 95%',end:'top 40%',scrub:.4,animation:G.fromTo(fxs,{burst:1.5},{burst:0,ease:'power2.out',immediateRender:false})});
+  const cards=[...document.querySelectorAll('#projects>.p,#projects>.two')];cards.slice(0,-1).forEach((c,i)=>G.fromTo(c,{scale:1,rotationX:0,filter:'brightness(1)',transformPerspective:1400},{scale:.88,rotationX:5,filter:'brightness(.45)',ease:'none',immediateRender:false,scrollTrigger:{trigger:cards[i+1],start:'top 90%',end:'top 110px',scrub:true}}));
+  const tr=document.querySelector('.fl'),far=()=>tr.scrollWidth-$('files').firstElementChild.clientWidth+innerWidth*.1;
+  const side=G.to(tr,{x:()=>(ar?1:-1)*far(),ease:'none',scrollTrigger:{trigger:tr,start:'center 54%',end:()=>'+='+far()*1.15,pin:true,scrub:.6,invalidateOnRefresh:true}});
+  G.utils.toArray('.fl article').forEach(a=>G.from(a.querySelector('h3'),{yPercent:60,opacity:0,duration:.8,ease:'expo.out',scrollTrigger:{trigger:a,containerAnimation:ar?undefined:side,start:ar?'top 80%':'left 85%'}}));
+ });
+ mm.add('(max-width:1000px)',()=>{G.utils.toArray('.p,.fl article').forEach(c=>G.from(c,{y:110,rotationX:-16,transformPerspective:900,opacity:.1,ease:'none',scrollTrigger:{trigger:c,start:'top 100%',end:'top 62%',scrub:.5}}));G.to('.fig',{scale:1.18,ease:'none',scrollTrigger:{trigger:'.fig',start:'top 45%',end:'bottom 0%',scrub:true}})});
+
+ // the leaked file: flies from behind the portrait, past each section, into the LeakHunter card
+ const lk=$('leak'),first=document.querySelector('#projects .p'),view=first.querySelector('.v'),st=$('stamp');
+ const tail=[...Array(9)].map((_,i)=>{const d=document.createElement('div');d.className='tr';document.body.append(d);const k=1-i/10;return{d,k,x:0,y:0}});let live=false;
+ G.ticker.add(()=>{if(!live)return;let px=+G.getProperty(lk,'x'),py=+G.getProperty(lk,'y');tail.forEach(q=>{q.x+=(px-q.x)*.34;q.y+=(py-q.y)*.34;px=q.x;py=q.y;q.d.style.transform=`translate(${q.x}px,${q.y}px) scale(${q.k})`;q.d.style.opacity=q.k*.65*G.getProperty(lk,'opacity')})});
+ const vw=p=>()=>innerWidth*(ar?100-p:p)/100,vh=p=>()=>innerHeight*p/100;
+ const land=()=>{const q=view.getBoundingClientRect(),c=first.getBoundingClientRect();return{x:q.left+q.width/2,y:innerHeight*.42+(q.top-c.top)+q.height*.44}};
+ const show=v=>{live=v;lk.style.visibility=v?'visible':'hidden';if(!v)tail.forEach(q=>q.d.style.opacity=0)};
+ const big=innerWidth>1000;
+ const fly=G.timeline({defaults:{ease:'sine.inOut'},scrollTrigger:{trigger:'#top',start:8,endTrigger:first,end:'top 42%',scrub:.5,invalidateOnRefresh:true,
+  onEnter:()=>show(true),onEnterBack:()=>{show(true);G.killTweensOf(st);G.to(st,{opacity:0,duration:.2})},onLeaveBack:()=>show(false),
+  onLeave:()=>{show(false);fx('ok');G.fromTo(st,{opacity:0,scale:3.2,rotation:14,xPercent:-50,yPercent:-50,x:0,y:0},{opacity:1,scale:1,rotation:-8,duration:.45,ease:'back.out(1.6)'});G.fromTo(first,{boxShadow:'0 0 0 2px #2ef28c,0 0 120px #2ef28c'},{boxShadow:'0 0 0 0px #2ef28c00,0 0 0px #2ef28c00',duration:1.6})}}});
+ fly.fromTo(lk,{x:vw(56),y:vh(big?84:70),scale:.1,rotation:0,opacity:0},{x:vw(big?76:84),y:vh(big?58:62),scale:1.1,rotation:20,opacity:1,duration:.95,ease:'power2.out'}).to(lk,{x:vw(50),y:vh(big?36:44),scale:big?2.9:1.6,rotation:-6,duration:.75,ease:'back.out(1.3)'})
+  .to(lk,{scale:big?2.6:1.5,rotation:8,x:vw(54),duration:.8}).to(lk,{x:vw(90),y:vh(24),scale:.8,rotation:24,duration:1}).to(lk,{x:vw(7),y:vh(56),rotation:-22,duration:1.5}).to(lk,{x:vw(big?96:88),y:vh(80),rotation:20,scale:.7,duration:1.5})
+  .to(lk,{x:vw(big?4:12),y:vh(30),rotation:-18,duration:1.4}).to(lk,{x:vw(80),y:vh(18),rotation:16,scale:1,duration:1.2}).to(lk,{x:()=>land().x,y:()=>land().y,rotation:360,scale:.45,duration:1,ease:'power2.in'});
+
+ // pointer
+ if(matchMedia('(pointer:fine)').matches){const c=$('cur'),cx=G.quickTo(c,'x',{duration:.25,ease:'power3'}),cy=G.quickTo(c,'y',{duration:.25,ease:'power3'});
+  addEventListener('pointermove',e=>{c.style.opacity=1;cx(e.clientX);cy(e.clientY);ms.tx=e.clientX/innerWidth*2-1;ms.ty=1-e.clientY/innerHeight*2;if(ms.x>5){ms.x=ms.tx;ms.y=ms.ty}
+   c.classList.toggle('on',!!e.target.closest?.('a,button,input'));
+   if(scrollY<innerHeight)G.to('#me,#gh',{x:-ms.tx*9,duration:.8,overwrite:'auto'})});
+  H.addEventListener('pointerleave',()=>c.style.opacity=0);
+  document.querySelectorAll('.btn,nav button,.mail>*').forEach(b=>{b.addEventListener('pointermove',e=>{const q=b.getBoundingClientRect();G.to(b,{x:(e.clientX-q.left-q.width/2)*.35,y:(e.clientY-q.top-q.height/2)*.45,duration:.3})});b.addEventListener('pointerleave',()=>G.to(b,{x:0,y:0,duration:.9,ease:'elastic.out(1,.35)'}))});
+  document.querySelectorAll('.p .v>*').forEach(v=>{const p=v.closest('.p');p.addEventListener('pointermove',e=>{const q=p.getBoundingClientRect(),x=(e.clientX-q.left)/q.width-.5,y=(e.clientY-q.top)/q.height-.5;G.to(v,{rotationY:x*22,rotationX:-y*16,transformPerspective:900,scale:1.05,duration:.5});p.style.background=`radial-gradient(520px at ${(x+.5)*100}% ${(y+.5)*100}%,#17402b,var(--card))`});p.addEventListener('pointerleave',()=>{G.to(v,{rotationY:0,rotationX:0,scale:1,duration:.9});p.style.background=''})})}
+ document.fonts?.ready.then(()=>ST.refresh());
+}
+
+}</script>
+</body></html>
