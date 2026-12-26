@@ -8,6 +8,7 @@ Personal site of Ahmed Sabry: attacks, labs and tools from a home hacking lab.
 
 ## What is inside
 
+- A portrait with a second self: the photo redrawn in live characters. It opens the page, burns away, and returns under the pointer.
 - Six attack walkthroughs, each with how it is caught and how to stop it. `LAB` means it was run in my own lab, `SIM` means it is a simulation.
 - A small terminal you can type in. Start with `help`.
 - Lab projects, case files and courses.
